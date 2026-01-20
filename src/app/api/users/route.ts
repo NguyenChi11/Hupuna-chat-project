@@ -468,6 +468,7 @@ export async function POST(req: NextRequest) {
             username: String(found.username || ''),
             name: String(found.name || ''),
             fp,
+            aud: 'chat',
           },
           3650 * 24 * 3600,
         );

@@ -41,7 +41,7 @@ export async function middleware(request: NextRequest) {
               maxAge: 30 * 24 * 3600,
             });
             const rotateRefresh = await signEphemeralJWT(
-              { purpose: 'refresh', sub: userId, username, name, fp: hex },
+              { purpose: 'refresh', sub: userId, username, name, fp: hex, aud: 'chat' },
               3650 * 24 * 3600,
             );
             res.cookies.set('refresh_token', rotateRefresh, {

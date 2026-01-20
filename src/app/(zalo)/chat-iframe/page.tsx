@@ -51,10 +51,21 @@ export default function ChatIframe() {
   useEffect(() => {
     if (isLoading) return;
     if (currentUser && currentUser._id) return;
-    try {
-      window.parent?.postMessage({ type: 'HUPUNA_SSO_REQUEST' }, '*');
-    } catch {}
-  }, [isLoading, currentUser]);
+    const send = () => {
+      try {
+        window.parent?.postMessage({ type: 'HUPUNA_SSO_REQUEST' }, '*');
+      } catch {}
+    };
+
+    send();
+    const intervalId = window.setInterval(send, 3000);
+    const timeoutId = window.setTimeout(() => window.clearInterval(intervalId), 60_000);
+
+    return () => {
+      window.clearInterval(intervalId);
+      window.clearTimeout(timeoutId);
+    };
+  }, [isLoading, currentUser?._id]);
 
   useEffect(() => {
     const handler = (e: MessageEvent) => {

@@ -49,8 +49,9 @@ self.addEventListener('fetch', (event) => {
   if (isStaticAsset) {
     event.respondWith(
       caches.match(event.request).then((cachedResponse) => {
-        const fetchPromise = fetch(event.request)
-          .then((networkResponse) => {
+        const fetchPromise = (async () => {
+          try {
+            const networkResponse = await fetch(event.request);
             if (networkResponse && networkResponse.status === 200) {
               const responseToCache = networkResponse.clone();
               caches.open(CACHE_NAME).then((cache) => {
@@ -58,11 +59,14 @@ self.addEventListener('fetch', (event) => {
               });
             }
             return networkResponse;
-          })
-          .catch((err) => {
-            // Network failed, throw to let the browser handle or fail
-            throw err;
-          });
+          } catch (_) {
+            if (cachedResponse) return cachedResponse;
+            const matchReq = await caches.match(event.request);
+            if (matchReq) return matchReq;
+            const fallback = await caches.match('/');
+            return fallback || new Response('', { status: 408 });
+          }
+        })();
         return cachedResponse || fetchPromise;
       }),
     );

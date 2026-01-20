@@ -481,15 +481,47 @@ export function useHomePage(config?: { onlyGroups?: boolean; onlyPersonal?: bool
   useEffect(() => {
     const fetchCurrentUser = async () => {
       setIsLoading(true);
+      const isWidgetIframe =
+        typeof window !== 'undefined' && window.location.pathname.startsWith('/chat-iframe');
       try {
-        const user = JSON.parse(localStorage.getItem('info_user') || '{}');
-        if (user && user._id) {
-          setCurrentUser(user);
-        } else {
-          router.push('/');
+        let user: unknown = null;
+        try {
+          const raw = localStorage.getItem('info_user');
+          user = raw ? JSON.parse(raw) : null;
+        } catch {}
+
+        if (user && typeof user === 'object' && '_id' in (user as Record<string, unknown>) && (user as { _id?: unknown })._id) {
+          setCurrentUser(user as User);
+          return;
         }
+
+        try {
+          const res = await fetch('/api/users/me');
+          const json = (await res.json().catch(() => null)) as { success?: unknown; user?: unknown } | null;
+          const fromCookie = json && json.success === true ? json.user : null;
+          if (
+            fromCookie &&
+            typeof fromCookie === 'object' &&
+            '_id' in (fromCookie as Record<string, unknown>) &&
+            (fromCookie as { _id?: unknown })._id
+          ) {
+            try {
+              localStorage.setItem('info_user', JSON.stringify(fromCookie));
+            } catch {}
+            setCurrentUser(fromCookie as User);
+            return;
+          }
+        } catch {}
+
+        if (!isWidgetIframe) {
+          router.push('/');
+          return;
+        }
+
+        setCurrentUser(null);
       } catch {
-        router.push('/');
+        if (!isWidgetIframe) router.push('/');
+        setCurrentUser(null);
       } finally {
         setIsLoading(false);
       }

@@ -7,6 +7,7 @@
     // Tránh chạy 2 lần hoặc trong iframe chat
     if (document.getElementById('hupuna-chat-widget-container')) return;
     if (window.location.pathname.startsWith('/chat-iframe')) return;
+    if (window.location.pathname.startsWith('/login')) return;
 
     // Không bắt buộc đăng nhập để hiển thị widget
     // Nếu có thông tin người dùng thì sẽ gửi INIT cho iframe ở bên dưới
