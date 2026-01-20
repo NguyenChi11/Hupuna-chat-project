@@ -7,15 +7,7 @@ import Image from 'next/image';
 import { getProxyUrl } from '../../utils/utils';
 
 // React Icons - chuẩn Zalo, đẹp, nhẹ
-import {
-  HiArrowLeft,
-  HiMagnifyingGlass,
-  HiEllipsisVertical,
-  HiUserGroup,
-  HiPhone,
-  HiVideoCamera,
-  HiXMark,
-} from 'react-icons/hi2';
+import { HiArrowLeft, HiEllipsisVertical, HiUserGroup, HiPhone, HiVideoCamera, HiXMark } from 'react-icons/hi2';
 import { CiPhone, CiSearch, CiVideoOn } from 'react-icons/ci';
 
 interface ChatHeaderProps {

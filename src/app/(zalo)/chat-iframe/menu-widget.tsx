@@ -53,7 +53,7 @@ const MenuWidget: React.FC<{ title?: string }> = ({ title = 'Chat' }) => {
           <button
             ref={btnRef}
             onClick={() => setOpen(!open)}
-            className="p-2.5 rounded-xl hover:bg-white/20 backdrop-blur-sm transition-all duration-300 group"
+            className="p-2.5 rounded-xl hover:bg-white/20 backdrop-blur-sm transition-all duration-300 group cursor-pointer"
             aria-label="Mở menu"
           >
             <HiEllipsisVertical className="w-6 h-6 group-hover:rotate-90 transition-transform duration-400" />
@@ -68,7 +68,7 @@ const MenuWidget: React.FC<{ title?: string }> = ({ title = 'Chat' }) => {
         {/* Right: Close button */}
         <button
           onClick={closeWidget}
-          className="p-2.5 rounded-xl hover:bg-white/20 backdrop-blur-sm transition-all duration-300 group"
+          className="p-2.5 rounded-xl hover:bg-white/20 backdrop-blur-sm transition-all duration-300 group cursor-pointer"
           aria-label="Đóng widget"
         >
           <HiXMark className="w-6 h-6 group-hover:scale-110 group-hover:rotate-12 transition-all duration-300" />

@@ -327,6 +327,7 @@ export default function ChatInfoPopup({
         reader.readAsDataURL(file);
       } catch {}
     },
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     [isGroup, selectedChat, currentUser._id, currentUser.name, reLoad, sendNotifyMessage],
   );
 

@@ -59,6 +59,7 @@ self.addEventListener('fetch', (event) => {
               });
             }
             return networkResponse;
+            // eslint-disable-next-line @typescript-eslint/no-unused-vars
           } catch (_) {
             if (cachedResponse) return cachedResponse;
             const matchReq = await caches.match(event.request);

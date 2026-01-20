@@ -83,6 +83,7 @@
           site: window.location.origin,
           user: u && (u._id || u.username) ? { _id: u._id, username: u.username, name: u.name, email: u.email } : null,
         };
+        // eslint-disable-next-line @typescript-eslint/no-unused-expressions
         iframe.contentWindow && iframe.contentWindow.postMessage(payload, targetOrigin);
       } catch {}
     });

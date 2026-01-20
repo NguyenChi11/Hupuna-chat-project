@@ -67,7 +67,7 @@ function GroupPageContent() {
   }, [groups, withUserId]);
 
   const socketRef = useRef<ReturnType<typeof io> | null>(null);
-  const [incomingCallHome, setIncomingCallHome] = useState<{
+  const [, setIncomingCallHome] = useState<{
     from: string;
     type: 'voice' | 'video';
     roomId: string;
@@ -277,8 +277,6 @@ function GroupPageContent() {
           reLoad={fetchAllData}
         />
       )}
-
-      
     </div>
   );
 }

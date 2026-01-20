@@ -65,6 +65,7 @@ export default function ChatIframe() {
       window.clearInterval(intervalId);
       window.clearTimeout(timeoutId);
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isLoading, currentUser?._id]);
 
   useEffect(() => {
