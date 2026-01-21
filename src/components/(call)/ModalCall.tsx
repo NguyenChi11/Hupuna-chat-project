@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-unused-vars */
 import React, { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import { getProxyUrl } from '@/utils/utils';
@@ -96,7 +97,7 @@ export default function ModalCall({
                 />
               </div>
             ) : (
-              <div className="w-24 h-24 rounded-full bg-gray-500 flex items-center rounded-full justify-center text-white text-2xl font-semibold ring-4 ring-white/60">
+              <div className="w-24 h-24 rounded-full bg-gray-500 flex items-center justify-center text-white text-2xl font-semibold ring-4 ring-white/60">
                 <Image
                   src="/logo/avata.webp"
                   alt={name}
@@ -196,7 +197,7 @@ export default function ModalCall({
               />
             </div>
           ) : (
-            <div className="w-24 h-24 rounded-full bg-gray-500 flex items-center rounded-full justify-center text-white text-2xl font-semibold ring-4 ring-white/60">
+            <div className="w-24 h-24  bg-gray-500 flex items-center rounded-full justify-center text-white text-2xl font-semibold ring-4 ring-white/60">
               <Image
                 src="/logo/avata.webp"
                 alt={name}

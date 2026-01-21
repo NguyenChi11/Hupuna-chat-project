@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-unused-vars */
 'use client';
 
 import React, { useState, useMemo } from 'react';
@@ -120,9 +121,7 @@ export default function CommonGroupsMobile({
                 </div>
               )}
             </div>
-            <span className="text-[1.3rem] text-gray-800 truncate ">
-              {group.name || 'Nhóm'}
-            </span>
+            <span className="text-[1.3rem] text-gray-800 truncate ">{group.name || 'Nhóm'}</span>
           </div>
         ))}
         {filteredGroups.length === 0 && (

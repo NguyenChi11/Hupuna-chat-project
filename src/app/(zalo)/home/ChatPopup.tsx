@@ -3222,7 +3222,7 @@ export default function ChatWindow({
         {showPopup && (
           <div
             id="right-sidebar-container"
-            className="fixed inset-0 md:relative md:inset-auto md:w-[21.875rem] lg:fixed lg:inset-y-0 lg:right-0 lg:w-[21.875rem] lg:z-20 xl:relative xl:inset-auto xl:w-[21.875rem] h-full z-10 "
+            className="fixed inset-0 z-[60] md:relative md:inset-auto md:w-[21.875rem] md:z-10 lg:fixed lg:inset-y-0 lg:right-0 lg:w-[21.875rem] lg:z-20 xl:relative xl:inset-auto xl:w-[21.875rem] h-full"
           >
             <ChatInfoPopup
               onClose={() => {

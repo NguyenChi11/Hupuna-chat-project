@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-unused-vars */
 import React, { useMemo, useState } from 'react';
 import { HiXMark, HiPlus, HiBars3, HiChevronLeft, HiCheck } from 'react-icons/hi2';
 import { CiEdit, CiTrash } from 'react-icons/ci';

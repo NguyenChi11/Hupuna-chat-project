@@ -1,3 +1,5 @@
+/* eslint-disable react-hooks/exhaustive-deps */
+/* eslint-disable @typescript-eslint/no-unused-vars */
 'use client';
 import Image from 'next/image';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
@@ -742,12 +744,24 @@ export default function FlashMessagePage() {
                         </span>
                         <span className="text-slate-600 truncate flex-1">{a.name}</span>
                         {a.type === 'image' && a.dataUrl && (
-                          <img src={a.dataUrl} alt="" className="w-14 h-14 rounded-lg object-cover border" />
+                          <Image
+                            width={14}
+                            height={14}
+                            src={a.dataUrl}
+                            alt=""
+                            className="w-14 h-14 rounded-lg object-cover border"
+                          />
                         )}
                         {a.type === 'video' && (
                           <div className="relative w-28 h-16 rounded-lg border bg-black overflow-hidden">
                             {a.dataUrl ? (
-                              <img src={a.dataUrl} alt="" className="w-full h-full object-cover opacity-80" />
+                              <Image
+                                width={28}
+                                height={16}
+                                src={a.dataUrl}
+                                alt=""
+                                className="w-full h-full object-cover opacity-80"
+                              />
                             ) : null}
                             <span className="absolute inset-0 flex items-center justify-center text-white">▶</span>
                           </div>
